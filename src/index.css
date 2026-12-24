@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --color-paper: #f4f4f1;
+  --color-ink: #15161b;
+  --color-muted: #62646f;
+  --color-line: rgb(21 22 27 / 0.09);
+  --color-brand: #2a3fbf;
+  --color-brand-dark: #1f3099;
+  --color-brand-soft: #e9ecfb;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.875rem;
+  --radius-3xl: 1.125rem;
+  --shadow-card: 0 0 0 0.5px rgb(21 22 27 / 0.04), 0 1px 2px rgb(21 22 27 / 0.05);
+  --shadow-lift: 0 2px 6px rgb(21 22 27 / 0.06), 0 24px 48px -20px rgb(21 22 27 / 0.28);
+  --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-rise: rise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
+
+@layer base {
+  body { @apply bg-paper text-ink font-sans antialiased; overflow-x: hidden; font-feature-settings: 'cv11', 'ss01'; }
+  h1, h2, h3 { @apply font-display; letter-spacing: -0.022em; text-wrap: balance; }
+  button:not(:disabled), label[for], select { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+}
+
+/* custom utilities, so plain utilities such as pl-10 can still override them */
+@utility btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition active:scale-[0.98] disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-ink text-white shadow-sm hover:bg-brand; }
+@utility btn-secondary { @apply btn border border-line bg-white text-ink hover:bg-stone-50; }
+@utility btn-ghost { @apply btn text-muted hover:bg-black/5 hover:text-ink; }
+@utility btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+@utility icon-btn { @apply inline-flex size-11 shrink-0 items-center justify-center rounded-xl text-muted transition hover:bg-black/5 hover:text-ink disabled:opacity-30; }
+@utility field { @apply min-h-11 w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-base outline-none transition placeholder:text-muted/60 focus:border-brand focus:ring-4 focus:ring-brand/10 sm:text-sm; }
+@utility label { @apply mb-1.5 block text-sm font-medium; }
+@utility card { @apply rounded-2xl border border-line bg-white shadow-card; }
+@utility eyebrow { @apply text-[11px] font-semibold tracking-[0.14em] text-muted uppercase; }
+@utility skeleton { @apply animate-pulse rounded-2xl bg-stone-200/70; }
+
+dialog.modal { @apply m-auto w-[calc(100%-1.5rem)] max-w-md rounded-3xl border border-line bg-white/95 backdrop-blur-2xl p-0 text-ink shadow-lift backdrop:bg-ink/40 backdrop:backdrop-blur-sm open:animate-rise; max-height: calc(100dvh - 1.5rem); }
+dialog.viewer { @apply m-0 h-dvh max-h-none w-screen max-w-none border-0 bg-[#111018] p-0 text-white; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
