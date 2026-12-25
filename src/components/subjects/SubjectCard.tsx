@@ -16,23 +16,18 @@ export function SubjectCard({ subject }: { subject: SubjectWithCount }) {
   const Icon = iconOf(subject.icon)
 
   return (
-    <article className="group min-w-0 animate-rise">
-      <Link to={`/subjects/${subject.id}`} aria-label={`Open ${subject.name}`}
-        className="relative flex aspect-[5/4] flex-col justify-between overflow-hidden rounded-r-2xl rounded-l-md p-4 pl-7 shadow-card transition duration-300 ease-soft group-hover:-translate-y-1 group-hover:shadow-lift"
-        style={{ background: color.soft, color: color.ink }}>
-        <span className="absolute inset-y-0 left-0 w-3" style={{ background: color.solid }} />
-        <span className="absolute inset-y-0 left-3 w-px bg-white/80" />
-        <Icon className="size-4" strokeWidth={1.5} />
-        <h3 className="line-clamp-4 text-2xl font-medium break-words">{subject.name}</h3>
+    <>
+    <article className="card flex h-[4.5rem] min-w-0 items-center gap-1 pr-1 pl-3 transition hover:shadow-lift">
+      <Link to={`/subjects/${subject.id}`} aria-label={`Open ${subject.name}`} className="flex h-full min-w-0 flex-1 items-center gap-3">
+        <span className="grid size-9 shrink-0 place-items-center rounded-lg" style={{ background: color.soft, color: color.ink }}><Icon className="size-4" /></span>
+        <span className="min-w-0">
+          <h3 className="truncate text-sm">{subject.name}</h3>
+          <span className="block truncate text-xs text-muted">{plural(subject.lesson_count, 'lesson')} · {timeAgo(subject.updated_at)}</span>
+        </span>
       </Link>
-      <div className="mt-2 flex items-center justify-between gap-1">
-        <p className="min-w-0 text-xs text-muted"><span className="block font-semibold text-ink">{plural(subject.lesson_count, 'lesson')}</span><span className="block truncate">{timeAgo(subject.updated_at)}</span></p>
-        <div className="flex shrink-0">
-          <button className="icon-btn size-9" onClick={() => setDialog('edit')} aria-label={`Edit ${subject.name}`}><Pencil className="size-3.5" /></button>
-          <button className="icon-btn size-9 hover:text-red-600" onClick={() => setDialog('delete')} aria-label={`Delete ${subject.name}`}><Trash2 className="size-3.5" /></button>
-        </div>
-      </div>
-
+      <button className="icon-btn size-8" onClick={() => setDialog('edit')} aria-label={`Edit ${subject.name}`}><Pencil className="size-3.5" /></button>
+      <button className="icon-btn size-8" onClick={() => setDialog('delete')} aria-label={`Delete ${subject.name}`}><Trash2 className="size-3.5" /></button>
+    </article>
       {dialog === 'edit' && <SubjectForm subject={subject} onClose={() => setDialog(null)} />}
       {dialog === 'delete' && (
         <ConfirmDialog title={`Delete “${subject.name}”?`} busy={remove.isPending}
@@ -40,6 +35,6 @@ export function SubjectCard({ subject }: { subject: SubjectWithCount }) {
           onClose={() => setDialog(null)}
           onConfirm={() => remove.mutate(subject.id, { onSuccess: () => setDialog(null) })} />
       )}
-    </article>
+    </>
   )
 }

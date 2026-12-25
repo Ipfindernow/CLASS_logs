@@ -56,10 +56,10 @@ export function SubjectNotebook() {
     <>
       <Link to="/subjects" className="btn-ghost -ml-3 mb-4"><ArrowLeft className="size-4" /> My Subjects</Link>
       <div className="grid items-start gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-12">
-        <header className="relative overflow-hidden rounded-r-3xl rounded-l-lg p-6 pl-8 shadow-lift lg:sticky lg:top-24 lg:min-h-[26rem]" style={{ background: color.soft, color: color.ink }}>
+        <header className="relative overflow-hidden card p-6 pl-8 lg:sticky lg:top-24" style={{ borderTop: `2px solid ${color.solid}` }}>
           <span className="absolute inset-y-0 left-0 w-3" style={{ background: color.solid }} />
           <Icon className="size-8" strokeWidth={1.4} />
-          <h1 className="mt-8 text-4xl font-medium break-words lg:mt-20">{s.name}</h1>
+          <h1 className="mt-4 text-2xl break-words">{s.name}</h1>
           {s.description && <p className="mt-3 text-sm break-words whitespace-pre-line text-ink/75">{s.description}</p>}
           <p className="eyebrow mt-4">{plural(s.lesson_count, 'lesson')}</p>
           <div className="mt-6 flex flex-wrap gap-2">

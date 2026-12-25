@@ -1,3 +1,5 @@
+import { MyClassPage } from './pages/MyClass'
+import { ClassroomPage } from './pages/Classroom'
 import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
@@ -15,7 +17,7 @@ import { Spinner } from './components/ui'
 
 const MobileScanner = lazy(() => import('./components/scanner/MobileScanner'))
 
-import { CalendarPage, HomeworkPage } from './pages/Planner'
+import { HomeworkPage } from './pages/Planner'
 import { NotesPage } from './pages/Notes'
 
 export default function App() {
@@ -46,7 +48,8 @@ export default function App() {
       <Routes>
         <Route element={<AppLayout />}>
           <Route index element={<Dashboard />} />
-          <Route path="calendar" element={<CalendarPage />} />
+          <Route path="myclass" element={<MyClassPage />} />
+          <Route path="myclass/:id" element={<ClassroomPage />} />
           <Route path="homework" element={<HomeworkPage />} />
           <Route path="notes" element={<NotesPage />} />
           <Route path="subjects" element={<Subjects />} />

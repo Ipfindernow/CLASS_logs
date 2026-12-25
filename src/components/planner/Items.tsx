@@ -60,7 +60,7 @@ export function ItemList({ items, empty }: { items: Item[]; empty: string }) {
           <li key={i.id} className="flex items-center gap-3 py-2.5">
             {i.kind === 'homework' ? (
               <button aria-label={`${i.done ? 'Reopen' : 'Complete'} ${i.title}`} onClick={() => save.mutate({ id: i.id, done: !i.done })}
-                className={`grid size-5 shrink-0 place-items-center rounded-md border ${i.done ? 'border-brand bg-brand text-white' : 'border-ink/30'}`}>
+                className={`grid size-5 shrink-0 place-items-center rounded-md border ${i.done ? 'border-brand bg-brand text-paper' : 'border-ink/30'}`}>
                 {i.done && <Check className="size-3.5" />}
               </button>
             ) : <span className="mx-1.5 size-2 shrink-0 rounded-full" style={{ background: KINDS[i.kind].color }} />}

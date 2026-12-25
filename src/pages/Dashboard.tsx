@@ -23,7 +23,7 @@ export function Dashboard() {
 
   return (
     <>
-      <header className="mb-6 rounded-2xl bg-gradient-to-br from-ink via-[#1d2150] to-brand p-6 text-white sm:p-8">
+      <header className="mb-6 rounded-2xl bg-gradient-to-br from-[#15161b] via-[#1d2150] to-[#2a3fbf] p-6 text-white sm:p-8">
         <p className="text-xs font-semibold tracking-widest text-white/60 uppercase">{new Date().toLocaleDateString('en', { weekday: 'long', month: 'long', day: 'numeric' })}</p>
         <h1 className="mt-1 text-3xl font-medium break-words">Good {hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening'}, {name}.</h1>
         <div className="mt-5 flex flex-wrap gap-2">

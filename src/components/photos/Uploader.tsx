@@ -33,7 +33,7 @@ export function Uploader({ lesson, nextOrder, draft }: { lesson: { id: string; s
     <section aria-label="Add photos">
       <div onDragEnter={onDrag} onDragOver={onDrag} onDragLeave={onDrag} onDrop={onDrop}
         className={`rounded-3xl border-2 border-dashed p-5 text-center transition ${
-          dragging ? 'border-brand bg-brand-soft' : 'border-stone-300 bg-white/60'}`}>
+          dragging ? 'border-brand bg-brand-soft' : 'border-stone-300 bg-surface/60'}`}>
         <p className="mb-3 hidden text-sm text-muted sm:block">
           {dragging ? 'Drop to add these photos' : 'Drag photos here, or'}
         </p>
@@ -63,7 +63,7 @@ export function Uploader({ lesson, nextOrder, draft }: { lesson: { id: string; s
                 {item.status === 'error' && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-red-900/75 p-1 text-center text-white">
                     <span className="line-clamp-2 text-[11px] leading-tight">{item.error}</span>
-                    <button type="button" className="btn min-h-9 bg-white px-3 text-xs text-ink" onClick={() => retry(item.id)}>
+                    <button type="button" className="btn min-h-9 bg-surface px-3 text-xs text-ink" onClick={() => retry(item.id)}>
                       <RotateCcw className="size-3.5" /> Retry
                     </button>
                   </div>

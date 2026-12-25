@@ -34,7 +34,7 @@ export function CalendarView() {
       <div className="mb-3 flex flex-wrap items-center gap-1">
         <h2 className="mr-auto text-lg font-semibold">{at.toLocaleDateString('en', view === 'day' ? { weekday: 'long', month: 'long', day: 'numeric' } : { month: 'long', year: 'numeric' })}</h2>
         {(['month', 'week', 'day'] as View[]).map((x) => (
-          <button key={x} aria-pressed={view === x} onClick={() => setView(x)} className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold capitalize ${view === x ? 'bg-ink text-white' : 'text-muted'}`}>{x}</button>
+          <button key={x} aria-pressed={view === x} onClick={() => setView(x)} className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold capitalize ${view === x ? 'bg-ink text-paper' : 'text-muted'}`}>{x}</button>
         ))}
         <button className="icon-btn size-9" aria-label="Previous" onClick={() => step(-1)}><ChevronLeft className="size-4" /></button>
         <button className="rounded-lg px-2 text-xs font-semibold text-brand" onClick={() => setSelected(today())}>Today</button>
@@ -42,12 +42,12 @@ export function CalendarView() {
       </div>
       {view !== 'day' && (
         <div className="grid grid-cols-7 gap-px overflow-hidden rounded-xl border border-line bg-line">
-          {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => <p key={d} className="bg-white py-1 text-center text-[11px] font-semibold text-muted">{d}</p>)}
+          {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => <p key={d} className="bg-surface py-1 text-center text-[11px] font-semibold text-muted">{d}</p>)}
           {days.map((d) => {
             const list = data.filter((i) => i.due_date === d)
             return (
               <button key={d} onClick={() => setSelected(d)} aria-label={`${d}, ${list.length} items`}
-                className={`min-w-0 p-1 text-left align-top ${view === 'week' ? 'min-h-32' : 'min-h-14 sm:min-h-20'} ${d === selected ? 'bg-brand-soft' : 'bg-white'} ${view === 'month' && parse(d).getMonth() !== at.getMonth() ? 'text-muted/50' : ''}`}>
+                className={`min-w-0 p-1 text-left align-top ${view === 'week' ? 'min-h-32' : 'min-h-14 sm:min-h-20'} ${d === selected ? 'bg-brand-soft' : 'bg-surface'} ${view === 'month' && parse(d).getMonth() !== at.getMonth() ? 'text-muted/50' : ''}`}>
                 <span className={`grid size-6 place-items-center rounded-full text-xs ${d === today() ? 'bg-brand font-bold text-white' : ''}`}>{+d.slice(8)}</span>
                 {list.slice(0, view === 'week' ? 6 : 2).map((i) => (
                   <span key={i.id} className="mt-0.5 block truncate rounded px-1 text-[10px] font-medium text-white sm:text-[11px]" style={{ background: KINDS[i.kind].color, opacity: i.done ? 0.45 : 1 }}>{i.title}</span>

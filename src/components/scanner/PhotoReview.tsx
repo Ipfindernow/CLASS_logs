@@ -70,7 +70,7 @@ export function PhotoReview({ shots, setShots, locked, busy, error, onBack, onRe
               </button>
               <button aria-label={`Select page ${i + 1}`} aria-pressed={on}
                 onClick={() => setSelected(on ? selected.filter((k) => k !== s.key) : [...selected, s.key])}
-                className={`absolute top-2 right-2 grid size-9 place-items-center rounded-full border-2 border-white shadow ${on ? 'bg-brand text-white' : 'bg-black/30'}`}>
+                className={`absolute top-2 right-2 grid size-9 place-items-center rounded-full border-2 border-white shadow ${on ? 'bg-brand text-paper' : 'bg-black/30'}`}>
                 {on && <Check className="size-4" />}
               </button>
               <p className="flex items-center gap-1.5 p-2 text-xs font-medium"><Icon className="size-3.5" style={{ color }} />{i + 1} · {label}{s.done && <Check className="ml-auto size-4 text-emerald-600" />}</p>

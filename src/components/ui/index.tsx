@@ -43,7 +43,7 @@ export function EmptyState({ icon: Icon, title, text, children }: {
   icon: LucideIcon; title: string; text: string; children?: ReactNode
 }) {
   return (
-    <div className="animate-rise rounded-2xl border border-line bg-white/50 px-6 py-16 text-center">
+    <div className="animate-rise rounded-2xl border border-line bg-surface/50 px-6 py-16 text-center">
       <div className="mx-auto grid size-10 place-items-center rounded-xl bg-brand-soft text-brand">
         <Icon className="size-5" />
       </div>

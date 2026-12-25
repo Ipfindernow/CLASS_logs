@@ -16,7 +16,7 @@ export function Subjects() {
       {isError ? <LoadError onRetry={() => refetch()} />
         : !isPending && !data.length ? <EmptyState icon={LibraryBig} title="No subjects yet" text="Each subject gets its own notebook. Create your first one." />
         : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-3">
             {isPending ? <Skeletons className="h-52" /> : data.map((s) => <SubjectCard key={s.id} subject={s} />)}
           </div>
         )}

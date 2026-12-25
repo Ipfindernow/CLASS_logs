@@ -18,7 +18,7 @@ const COPY: Record<Mode, { title: string; text: string; action: string }> = {
 function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="grid min-h-dvh lg:grid-cols-2">
-      <aside className="relative hidden flex-col justify-between overflow-hidden bg-ink p-12 text-white lg:flex">
+      <aside className="relative hidden flex-col justify-between overflow-hidden bg-[#15161b] p-12 text-white lg:flex">
         <p className="flex items-center gap-3 font-display text-xl"><BookMarked /> ClassLog</p>
         <div aria-hidden className="relative mx-auto h-72 w-56">
           {['-rotate-12 -translate-x-16 bg-[#c9cff5]', 'rotate-9 translate-x-16 bg-[#f1d9c4]', 'bg-paper'].map((c) => (

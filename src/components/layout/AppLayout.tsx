@@ -1,6 +1,7 @@
+import { ThemeToggle } from './ThemeToggle'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { BookMarked, CalendarDays, House, LibraryBig, ListChecks, NotebookPen, Search, UploadCloud } from 'lucide-react'
+import { BookMarked, House, LibraryBig, ListChecks, NotebookPen, Search, UploadCloud, Users } from 'lucide-react'
 import { useUploads } from '../../context/UploadContext'
 import { useAuth } from '../../context/AuthContext'
 import { useRealtimeSync } from '../../hooks/useRealtimeSync'
@@ -12,15 +13,15 @@ import { useReminderAlerts } from '../planner/useReminderAlerts'
 
 const NAV = [
   { to: '/', label: 'Home', icon: House },
-  { to: '/calendar', label: 'Calendar', icon: CalendarDays },
+  { to: '/subjects', label: 'My Subjects', icon: LibraryBig },
   { to: '/homework', label: 'Homework', icon: ListChecks },
   { to: '/notes', label: 'Notes', icon: NotebookPen },
-  { to: '/subjects', label: 'Subjects', icon: LibraryBig },
+  { to: '/myclass', label: 'MyClass', icon: Users },
 ]
 
 const Logo = () => (
   <Link to="/" className="flex items-center gap-2.5">
-    <span className="grid size-8 place-items-center rounded-lg bg-ink text-white"><BookMarked className="size-4" /></span>
+    <span className="grid size-8 place-items-center rounded-lg bg-ink text-paper"><BookMarked className="size-4" /></span>
     <span className="font-display text-lg font-semibold">ClassLog</span>
   </Link>
 )
@@ -64,13 +65,13 @@ export function AppLayout() {
 
   return (
     <div className="min-h-dvh lg:pl-64">
-      <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-line bg-white/55 p-3 backdrop-blur-2xl lg:flex">
+      <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-line bg-surface/55 p-3 backdrop-blur-2xl lg:flex">
         <div className="px-2 py-2"><Logo /></div>
         <nav className="mt-6 space-y-1" aria-label="Main">
           {NAV.map(({ to, label, icon: Icon }) => (
             <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) =>
               `flex min-h-9 items-center gap-3 rounded-lg px-3 text-[13px] font-medium transition ${
-                isActive ? 'bg-white text-ink shadow-card' : 'text-muted hover:bg-black/5 hover:text-ink'}`}>
+                isActive ? 'bg-surface text-ink shadow-card' : 'text-muted hover:bg-black/5 hover:text-ink'}`}>
               <Icon className="size-4" /> {label}
               {to === '/' && reminders > 0 && <span className="ml-auto rounded-full bg-red-600 px-1.5 text-[11px] text-white">{reminders}</span>}
             </NavLink>
@@ -81,7 +82,7 @@ export function AppLayout() {
             <p className="eyebrow mb-1 px-3">Notebooks</p>
             {subjects.map((s) => (
               <NavLink key={s.id} to={`/subjects/${s.id}`} className={({ isActive }) =>
-                `flex min-h-9 items-center gap-3 rounded-lg px-3 text-[13px] transition ${isActive ? 'bg-white font-semibold shadow-card' : 'text-ink/75 hover:bg-black/5'}`}>
+                `flex min-h-9 items-center gap-3 rounded-lg px-3 text-[13px] transition ${isActive ? 'bg-surface font-semibold shadow-card' : 'text-ink/75 hover:bg-black/5'}`}>
                 <span className="h-4 w-1 shrink-0 rounded-full" style={{ background: colorOf(s.color).solid }} />
                 <span className="truncate">{s.name}</span>
               </NavLink>
@@ -95,6 +96,7 @@ export function AppLayout() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-8">
           <div className="lg:hidden"><Logo /></div>
           <div className="order-last w-full sm:order-none sm:w-auto sm:flex-1"><SearchBar /></div>
+          <ThemeToggle />
           <Link to="/settings" aria-label="Account settings"
             className="grid size-10 place-items-center rounded-full bg-brand-soft text-sm font-bold text-brand uppercase">
             {user!.email?.[0] ?? '?'}
@@ -113,7 +115,7 @@ export function AppLayout() {
         </Link>
       )}
 
-      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
+      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
         {NAV.map(({ to, label, icon: Icon }) => (
           <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) =>
             `flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium ${isActive ? 'text-brand' : 'text-muted'}`}>
