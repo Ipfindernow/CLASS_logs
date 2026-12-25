@@ -9,8 +9,8 @@ import { Spinner } from '../components/ui'
 
 type Mode = 'login' | 'signup' | 'forgot' | 'reset'
 const COPY: Record<Mode, { title: string; text: string; action: string }> = {
-  login: { title: 'Welcome back', text: 'Log in to open your schoolbook.', action: 'Log in' },
-  signup: { title: 'Create your schoolbook', text: 'All your lessons, private and in one place.', action: 'Sign up' },
+  login: { title: 'Welcome back', text: 'Log in to open ClassLog.', action: 'Log in' },
+  signup: { title: 'Create your ClassLog', text: 'All your lessons, private and in one place.', action: 'Sign up' },
   forgot: { title: 'Forgot your password?', text: "We'll email you a link to set a new one.", action: 'Send reset link' },
   reset: { title: 'Choose a new password', text: 'Use at least 8 characters.', action: 'Save password' },
 }
@@ -18,17 +18,23 @@ const COPY: Record<Mode, { title: string; text: string; action: string }> = {
 function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="grid min-h-dvh lg:grid-cols-2">
-      <aside className="hidden flex-col justify-between bg-brand p-12 text-white lg:flex">
-        <p className="flex items-center gap-3 font-display text-xl"><BookMarked /> Schoolbook</p>
-        <div>
-          <h2 className="max-w-md text-5xl leading-tight font-semibold">Every lesson, right where you left it.</h2>
-          <p className="mt-4 max-w-sm text-indigo-200">Photograph your notes, sort them by subject, and read them on any device.</p>
+      <aside className="relative hidden flex-col justify-between overflow-hidden bg-ink p-12 text-white lg:flex">
+        <p className="flex items-center gap-3 font-display text-xl"><BookMarked /> ClassLog</p>
+        <div aria-hidden className="relative mx-auto h-72 w-56">
+          {['-rotate-12 -translate-x-16 bg-[#c9cff5]', 'rotate-9 translate-x-16 bg-[#f1d9c4]', 'bg-paper'].map((c) => (
+            <div key={c} className={`absolute inset-0 rounded-r-2xl rounded-l-md shadow-lift ${c}`}>
+              <div className="mt-10 space-y-4 px-6">{[9, 7, 8, 5, 8, 6].map((w, i) => <span key={i} className="block h-px bg-ink/25" style={{ width: `${w * 11}%` }} />)}</div>
+            </div>
+          ))}
         </div>
-        <p className="text-sm text-indigo-300">Your workspace is private to your account.</p>
+        <div>
+          <h2 className="max-w-md text-5xl leading-[1.05] font-medium">Every lesson, right where you left it.</h2>
+          <p className="mt-4 max-w-sm text-white/65">Photograph your notes, sort them by subject, and read them on any device.</p>
+        </div>
       </aside>
       <main className="flex items-center justify-center p-5">
         <div className="w-full max-w-sm animate-rise">
-          <p className="mb-8 flex items-center gap-2 font-display text-lg font-semibold text-brand lg:hidden"><BookMarked /> Schoolbook</p>
+          <p className="mb-8 flex items-center gap-2 font-display text-lg font-semibold text-brand lg:hidden"><BookMarked /> ClassLog</p>
           {children}
         </div>
       </main>

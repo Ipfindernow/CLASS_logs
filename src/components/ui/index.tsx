@@ -43,9 +43,9 @@ export function EmptyState({ icon: Icon, title, text, children }: {
   icon: LucideIcon; title: string; text: string; children?: ReactNode
 }) {
   return (
-    <div className="animate-rise rounded-3xl border border-dashed border-stone-300 bg-white/60 px-6 py-12 text-center">
-      <div className="mx-auto grid size-14 place-items-center rounded-2xl bg-brand-soft text-brand">
-        <Icon className="size-7" />
+    <div className="animate-rise rounded-2xl border border-line bg-white/50 px-6 py-16 text-center">
+      <div className="mx-auto grid size-10 place-items-center rounded-xl bg-brand-soft text-brand">
+        <Icon className="size-5" />
       </div>
       <h3 className="mt-4 text-lg font-semibold">{title}</h3>
       <p className="mx-auto mt-1 max-w-sm text-sm text-muted">{text}</p>
@@ -68,9 +68,9 @@ export const Skeletons = ({ count = 3, className = 'h-40' }: { count?: number; c
 
 export function PageHeader({ title, subtitle, children }: { title: string; subtitle?: string; children?: ReactNode }) {
   return (
-    <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <header className="mb-8 flex flex-wrap items-end justify-between gap-3 border-b border-line pb-5">
       <div className="min-w-0">
-        <h1 className="text-2xl font-semibold break-words sm:text-3xl">{title}</h1>
+        <h1 className="text-4xl font-medium break-words sm:text-5xl">{title}</h1>
         {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
       </div>
       {children}

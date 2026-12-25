@@ -15,6 +15,9 @@ import { Spinner } from './components/ui'
 
 const MobileScanner = lazy(() => import('./components/scanner/MobileScanner'))
 
+import { CalendarPage, HomeworkPage } from './pages/Planner'
+import { NotesPage } from './pages/Notes'
+
 export default function App() {
   const { pathname } = useLocation()
   const { user, loading, recovering } = useAuth()
@@ -43,6 +46,9 @@ export default function App() {
       <Routes>
         <Route element={<AppLayout />}>
           <Route index element={<Dashboard />} />
+          <Route path="calendar" element={<CalendarPage />} />
+          <Route path="homework" element={<HomeworkPage />} />
+          <Route path="notes" element={<NotesPage />} />
           <Route path="subjects" element={<Subjects />} />
           <Route path="subjects/:id" element={<SubjectNotebook />} />
           <Route path="lessons/:id" element={<LessonViewer />} />

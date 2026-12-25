@@ -54,34 +54,31 @@ export function SubjectNotebook() {
 
   return (
     <>
-      <Link to="/subjects" className="btn-ghost -ml-3 mb-2"><ArrowLeft className="size-4" /> My Subjects</Link>
-      <header className="rounded-3xl p-5 sm:p-7" style={{ background: color.soft }}>
-        <div className="flex flex-wrap items-start gap-4">
-          <span className="grid size-14 place-items-center rounded-2xl bg-white" style={{ color: color.ink }}><Icon className="size-7" /></span>
-          <div className="min-w-0 flex-1 basis-48">
-            <h1 className="text-3xl font-semibold break-words" style={{ color: color.ink }}>{s.name}</h1>
-            {s.description && <p className="mt-1 max-w-2xl text-sm break-words whitespace-pre-line">{s.description}</p>}
-            <p className="mt-1 text-sm text-muted">{plural(s.lesson_count, 'lesson')}</p>
-          </div>
-          <div className="flex gap-2">
-            <button className="btn-secondary" onClick={() => setDialog('subject')}><Pencil className="size-4" /> Edit</button>
+      <Link to="/subjects" className="btn-ghost -ml-3 mb-4"><ArrowLeft className="size-4" /> My Subjects</Link>
+      <div className="grid items-start gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-12">
+        <header className="relative overflow-hidden rounded-r-3xl rounded-l-lg p-6 pl-8 shadow-lift lg:sticky lg:top-24 lg:min-h-[26rem]" style={{ background: color.soft, color: color.ink }}>
+          <span className="absolute inset-y-0 left-0 w-3" style={{ background: color.solid }} />
+          <Icon className="size-8" strokeWidth={1.4} />
+          <h1 className="mt-8 text-4xl font-medium break-words lg:mt-20">{s.name}</h1>
+          {s.description && <p className="mt-3 text-sm break-words whitespace-pre-line text-ink/75">{s.description}</p>}
+          <p className="eyebrow mt-4">{plural(s.lesson_count, 'lesson')}</p>
+          <div className="mt-6 flex flex-wrap gap-2">
             <button className="btn-primary" onClick={() => setDialog('lesson')}><Plus className="size-4" /> New lesson</button>
+            <button className="btn-secondary" onClick={() => setDialog('subject')}><Pencil className="size-4" /> Edit</button>
           </div>
-        </div>
-      </header>
-
-      <div className="my-4 flex flex-col gap-2 sm:flex-row">
-        <div className="relative flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted" />
-          <input type="search" className="field pl-10" placeholder="Search lessons" aria-label="Search lessons in this subject"
-            value={query} onChange={(e) => setQuery(e.target.value)} />
-        </div>
-        <select className="field sm:w-48" aria-label="Sort lessons" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
-          <option value="newest">Newest first</option>
-          <option value="oldest">Oldest first</option>
-          <option value="az">Alphabetical</option>
-        </select>
-      </div>
+        </header>
+        <section className="min-w-0">
+          <div className="mb-4 flex flex-col gap-2 sm:flex-row">
+            <div className="relative flex-1">
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted" />
+              <input type="search" className="field pl-10" placeholder="Search lessons" aria-label="Search lessons in this subject" value={query} onChange={(e) => setQuery(e.target.value)} />
+            </div>
+            <select className="field sm:w-44" aria-label="Sort lessons" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="az">Alphabetical</option>
+            </select>
+          </div>
 
       {lessons.isError ? <LoadError onRetry={() => lessons.refetch()} />
         : lessons.isPending ? <Skeletons className="mb-3 h-28" />
@@ -92,6 +89,8 @@ export function SubjectNotebook() {
             <button className="btn-primary" onClick={() => setDialog('lesson')}><Plus className="size-4" /> Add first lesson</button>
           </EmptyState>
         )}
+        </section>
+      </div>
 
       {dialog === 'lesson' && <NewLessonDialog subjectId={id} onClose={() => setDialog(null)} />}
       {dialog === 'subject' && <SubjectForm subject={s} onClose={() => setDialog(null)} />}

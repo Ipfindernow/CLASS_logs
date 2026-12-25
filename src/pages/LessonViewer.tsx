@@ -55,13 +55,14 @@ function Lesson({ id }: { id: string }) {
   }
 
   return (
-    <article>
-      <div className="mx-auto max-w-3xl">
+    <article className="grid items-start gap-8 xl:grid-cols-[23rem_minmax(0,1fr)] xl:gap-12">
+      <aside className="min-w-0 xl:sticky xl:top-24 xl:max-h-[calc(100dvh-7rem)] xl:overflow-y-auto xl:pr-1">
         <Link to={`/subjects/${l.subject_id}`} className="btn-ghost -ml-3 mb-2 max-w-full">
           <ArrowLeft className="size-4 shrink-0" /> <span className="truncate">{l.subject.name}</span>
         </Link>
-        <header className="mb-3 border-l-4 pl-4" style={{ borderColor: color.solid }}>
-          <h1 className="text-3xl font-semibold break-words">{l.title}</h1>
+        <header className="mb-5 border-t-2 pt-4" style={{ borderColor: color.solid }}>
+          <p className="eyebrow mb-2">{l.subject.name}</p>
+          <h1 className="text-4xl font-medium break-words">{l.title}</h1>
           <p className="mt-1 flex items-center gap-1.5 text-sm text-muted"><Calendar className="size-4" /> {formatDay(l.lesson_date)}</p>
         </header>
         <div className="mb-3 flex flex-wrap gap-2">
@@ -77,14 +78,16 @@ function Lesson({ id }: { id: string }) {
         <div className="mt-2 mb-6">
           <div className="mb-2 flex justify-end"><ScanButton lessonId={id} subject={l.subject.name} title={l.title} /></div>
           <Uploader lesson={l} nextOrder={Math.max(-1, ...list.map((i) => i.display_order)) + 1} /></div>
-      </div>
+      </aside>
 
+      <div className="min-w-0">
       {images.isError ? <LoadError onRetry={() => images.refetch()} />
         : images.isPending ? <Skeletons count={2} className="mx-auto mb-4 h-96 max-w-3xl" />
         : list.length ? (
           <PhotoPages images={list} urls={urls} arranging={arranging && list.length > 1} onReorder={reorder}
             onOpen={setViewing} onDelete={setDeleting} />
-        ) : <p className="py-6 text-center text-sm text-muted">No photos yet. Your pages will appear here.</p>}
+        ) : <p className="rounded-2xl border border-dashed border-ink/15 py-24 text-center text-sm text-muted">No photos yet. Your pages will appear here.</p>}
+      </div>
 
       {viewing !== null && list.length > 0 && <ImageViewer images={list} urls={urls} start={viewing} onClose={() => setViewing(null)} />}
       {dialog === 'edit' && <LessonForm subjectId={l.subject_id} lesson={l} onClose={() => setDialog(null)} />}

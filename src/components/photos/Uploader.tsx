@@ -48,7 +48,7 @@ export function Uploader({ lesson, nextOrder, draft }: { lesson: { id: string; s
 
       {mine.length > 0 && (
         <div className="card mt-3 p-3">
-          <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+          <ul className="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-2">
             {mine.map((item) => (
               <li key={item.id} className="animate-rise">
               <div className="relative aspect-square overflow-hidden rounded-xl bg-stone-100">

@@ -1,4 +1,4 @@
-# Schoolbook
+# ClassLog
 
 A private digital school notebook: subjects → lessons → photos of your notes.
 React, TypeScript, Tailwind CSS, Supabase (Auth, Postgres, Storage, Realtime), Lucide icons.

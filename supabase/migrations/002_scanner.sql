@@ -18,7 +18,8 @@ revoke all on public.scan_sessions from anon, authenticated;
 grant select on public.scan_sessions to authenticated;
 grant all on public.scan_sessions to service_role;
 grant select, insert on public.lesson_images to service_role;
-grant select on public.lessons, public.subjects to service_role;
+-- update is needed because adding a photo triggers a "last updated" change
+grant select, update on public.lessons, public.subjects to service_role;
 drop policy if exists "read own scans" on public.scan_sessions;
 create policy "read own scans" on public.scan_sessions for select to authenticated using (user_id = (select auth.uid()));
 

@@ -18,11 +18,11 @@ export function SubjectCard({ subject }: { subject: SubjectWithCount }) {
   return (
     <article className="group min-w-0 animate-rise">
       <Link to={`/subjects/${subject.id}`} aria-label={`Open ${subject.name}`}
-        className="relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-r-2xl rounded-l-md p-4 pl-7 shadow-card transition duration-300 ease-soft group-hover:-translate-y-1 group-hover:shadow-lift"
+        className="relative flex aspect-[5/4] flex-col justify-between overflow-hidden rounded-r-2xl rounded-l-md p-4 pl-7 shadow-card transition duration-300 ease-soft group-hover:-translate-y-1 group-hover:shadow-lift"
         style={{ background: color.soft, color: color.ink }}>
         <span className="absolute inset-y-0 left-0 w-3" style={{ background: color.solid }} />
         <span className="absolute inset-y-0 left-3 w-px bg-white/80" />
-        <Icon className="size-6" strokeWidth={1.5} />
+        <Icon className="size-4" strokeWidth={1.5} />
         <h3 className="line-clamp-4 text-2xl font-medium break-words">{subject.name}</h3>
       </Link>
       <div className="mt-2 flex items-center justify-between gap-1">

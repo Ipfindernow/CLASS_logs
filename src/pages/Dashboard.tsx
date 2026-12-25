@@ -1,74 +1,60 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { LibraryBig, NotebookPen, Plus } from 'lucide-react'
-import { useRecentLessons, useSignedUrls, useSubjects } from '../hooks/queries'
-import { EmptyState, LoadError, Skeletons } from '../components/ui'
-import { SubjectCard } from '../components/subjects/SubjectCard'
+import { Bell, Plus } from 'lucide-react'
+import { isReminding, useItems, type Kind } from '../api/planner'
+import { useAuth } from '../context/AuthContext'
+import { useSubjects } from '../hooks/queries'
+import { colorOf } from '../lib/subjectStyles'
+import { today } from '../lib/format'
+import { CalendarView } from '../components/planner/CalendarView'
+import { ItemForm, ItemList } from '../components/planner/Items'
 import { SubjectForm } from '../components/subjects/SubjectForm'
-import { LessonCard } from '../components/lessons/LessonCard'
-import { plural } from '../lib/format'
-
-const greeting = () => {
-  const h = new Date().getHours()
-  return h < 5 ? 'Good evening' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'
-}
-
-const SectionTitle = ({ children, to }: { children: string; to?: string }) => (
-  <div className="mb-4 flex items-baseline justify-between">
-    <h2 className="text-xl font-medium">{children}</h2>
-    {to && <Link to={to} className="text-sm font-semibold text-brand hover:underline">See all</Link>}
-  </div>
-)
 
 export function Dashboard() {
-  const subjects = useSubjects()
-  const lessons = useRecentLessons(4)
-  const { data: urls } = useSignedUrls((lessons.data ?? []).flatMap((l) => (l.cover_path ? [l.cover_path] : [])))
-  const [creating, setCreating] = useState(false)
-  const all = subjects.data ?? []
-  const opened = all.filter((s) => s.last_opened_at)
-    .sort((a, b) => b.last_opened_at!.localeCompare(a.last_opened_at!)).slice(0, 4)
-  const lessonCount = all.reduce((n, s) => n + s.lesson_count, 0)
-
-  const today = new Date().toLocaleDateString('en', { weekday: 'long', month: 'long', day: 'numeric' })
+  const { user } = useAuth()
+  const { data = [] } = useItems()
+  const { data: subjects = [] } = useSubjects()
+  const [adding, setAdding] = useState<Kind | 'subject'>()
+  const [permission, setPermission] = useState(() => ('Notification' in window ? Notification.permission : 'denied'))
+  const hour = new Date().getHours()
+  const name = user?.email?.split('@')[0]
+  const upcoming = (kind: Kind) => data.filter((i) => i.kind === kind && !i.done && i.due_date >= today()).slice(0, 4)
+  const panel = 'card px-4 py-3'
 
   return (
     <>
-      <header className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
-        <div>
-          <p className="eyebrow">{today}</p>
-          <h1 className="mt-2 text-4xl font-medium sm:text-5xl">{greeting()}.</h1>
-          {all.length > 0 && <p className="mt-2 text-muted">{plural(all.length, 'notebook')}, {plural(lessonCount, 'lesson')}.</p>}
+      <header className="mb-6 rounded-2xl bg-gradient-to-br from-ink via-[#1d2150] to-brand p-6 text-white sm:p-8">
+        <p className="text-xs font-semibold tracking-widest text-white/60 uppercase">{new Date().toLocaleDateString('en', { weekday: 'long', month: 'long', day: 'numeric' })}</p>
+        <h1 className="mt-1 text-3xl font-medium break-words">Good {hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening'}, {name}.</h1>
+        <div className="mt-5 flex flex-wrap gap-2">
+          {([['test', 'Add test'], ['homework', 'Add homework'], ['subject', 'New subject']] as const).map(([k, label]) => (
+            <button key={k} className="btn bg-white/10 text-white hover:bg-white/20" onClick={() => setAdding(k)}><Plus className="size-4" /> {label}</button>
+          ))}
         </div>
-        <button className="btn-primary" onClick={() => setCreating(true)}><Plus className="size-4" /> New subject</button>
       </header>
-
-      {subjects.isError ? <LoadError onRetry={() => subjects.refetch()} />
-        : subjects.isPending ? <div className="grid grid-cols-2 gap-5 md:grid-cols-4"><Skeletons count={4} className="h-64" /></div>
-        : !all.length ? (
-          <EmptyState icon={LibraryBig} title="Your shelf is empty" text="Create your first subject, such as Math or History, to start filling your schoolbook.">
-            <button className="btn-primary" onClick={() => setCreating(true)}><Plus className="size-4" /> Create a subject</button>
-          </EmptyState>
-        ) : (
-          <div className="grid gap-12 xl:grid-cols-[minmax(0,1fr)_22rem]">
-            <section>
-              <SectionTitle to="/subjects">Your shelf</SectionTitle>
-              <div className="grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-3 2xl:grid-cols-4">
-                {[...opened, ...all.filter((s) => !s.last_opened_at || !opened.includes(s))].map((s) => <SubjectCard key={s.id} subject={s} />)}
-              </div>
-            </section>
-            <section>
-              <SectionTitle to="/recent">Latest pages</SectionTitle>
-              <div className="space-y-2">
-                {lessons.isError ? <LoadError onRetry={() => lessons.refetch()} />
-                  : lessons.isPending ? <Skeletons count={3} className="h-24" />
-                  : lessons.data.length ? lessons.data.map((l) => <LessonCard key={l.id} lesson={l} showSubject coverUrl={l.cover_path ? urls?.[l.cover_path] : undefined} />)
-                  : <EmptyState icon={NotebookPen} title="No lessons yet" text="Open a subject and add your first lesson." />}
-              </div>
-            </section>
-          </div>
-        )}
-      {creating && <SubjectForm onClose={() => setCreating(false)} />}
+      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_24rem]">
+        <div className="min-w-0 space-y-4">
+          <CalendarView />
+          <section className={panel}>
+            <div className="mb-2 flex items-baseline justify-between"><h2 className="text-base font-semibold">Your subjects</h2><Link to="/recent" className="text-xs font-semibold text-brand">Recent lessons</Link></div>
+            <div className="flex flex-wrap gap-2">
+              {subjects.map((s) => <Link key={s.id} to={`/subjects/${s.id}`} className="btn-secondary border-l-4" style={{ borderLeftColor: colorOf(s.color).solid }}>{s.name}</Link>)}
+              {!subjects.length && <p className="text-sm text-muted">No subjects yet.</p>}
+            </div>
+          </section>
+        </div>
+        <div className="min-w-0 space-y-4">
+          <section className={panel}>
+            <h2 className="flex items-center gap-2 text-base font-semibold"><Bell className="size-4" /> Reminders</h2>
+            <ItemList items={data.filter(isReminding)} empty="No reminders right now." />
+            {permission === 'default' && <button className="btn-ghost -ml-3" onClick={() => void Notification.requestPermission().then(setPermission)}>Turn on browser alerts</button>}
+          </section>
+          <section className={panel}><h2 className="text-base font-semibold">Upcoming tests</h2><ItemList items={upcoming('test')} empty="No tests scheduled." /></section>
+          <section className={panel}><h2 className="text-base font-semibold">Homework due</h2><ItemList items={upcoming('homework')} empty="You're all caught up." /></section>
+        </div>
+      </div>
+      {adding === 'subject' ? <SubjectForm onClose={() => setAdding(undefined)} />
+        : adding && <ItemForm item={{ kind: adding }} onClose={() => setAdding(undefined)} />}
     </>
   )
 }

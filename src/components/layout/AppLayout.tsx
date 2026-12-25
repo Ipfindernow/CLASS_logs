@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { BookMarked, Clock, House, LibraryBig, Search, Settings, UploadCloud } from 'lucide-react'
+import { BookMarked, CalendarDays, House, LibraryBig, ListChecks, NotebookPen, Search, UploadCloud } from 'lucide-react'
 import { useUploads } from '../../context/UploadContext'
 import { useAuth } from '../../context/AuthContext'
 import { useRealtimeSync } from '../../hooks/useRealtimeSync'
@@ -8,18 +8,20 @@ import { flushStorageCleanup } from '../../api/storage'
 import { plural } from '../../lib/format'
 import { useSubjects } from '../../hooks/queries'
 import { colorOf } from '../../lib/subjectStyles'
+import { useReminderAlerts } from '../planner/useReminderAlerts'
 
 const NAV = [
-  { to: '/', label: 'Dashboard', short: 'Home', icon: House },
-  { to: '/subjects', label: 'My Subjects', short: 'Subjects', icon: LibraryBig },
-  { to: '/recent', label: 'Recently Added', short: 'Recent', icon: Clock },
-  { to: '/settings', label: 'Settings', short: 'Settings', icon: Settings },
+  { to: '/', label: 'Home', icon: House },
+  { to: '/calendar', label: 'Calendar', icon: CalendarDays },
+  { to: '/homework', label: 'Homework', icon: ListChecks },
+  { to: '/notes', label: 'Notes', icon: NotebookPen },
+  { to: '/subjects', label: 'Subjects', icon: LibraryBig },
 ]
 
 const Logo = () => (
   <Link to="/" className="flex items-center gap-2.5">
     <span className="grid size-8 place-items-center rounded-lg bg-ink text-white"><BookMarked className="size-4" /></span>
-    <span className="font-display text-lg font-semibold">Schoolbook</span>
+    <span className="font-display text-lg font-semibold">ClassLog</span>
   </Link>
 )
 
@@ -54,6 +56,7 @@ export function AppLayout() {
   const { pathname } = useLocation()
   useRealtimeSync(user!.id)
   const { data: subjects } = useSubjects()
+  const reminders = useReminderAlerts()
   useEffect(() => { void flushStorageCleanup() }, [])
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
 
@@ -68,7 +71,8 @@ export function AppLayout() {
             <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) =>
               `flex min-h-9 items-center gap-3 rounded-lg px-3 text-[13px] font-medium transition ${
                 isActive ? 'bg-white text-ink shadow-card' : 'text-muted hover:bg-black/5 hover:text-ink'}`}>
-              <Icon className="size-[18px]" /> {label}
+              <Icon className="size-4" /> {label}
+              {to === '/' && reminders > 0 && <span className="ml-auto rounded-full bg-red-600 px-1.5 text-[11px] text-white">{reminders}</span>}
             </NavLink>
           ))}
         </nav>
@@ -109,11 +113,11 @@ export function AppLayout() {
         </Link>
       )}
 
-      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
-        {NAV.map(({ to, short, icon: Icon }) => (
+      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
+        {NAV.map(({ to, label, icon: Icon }) => (
           <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) =>
-            `flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-medium ${isActive ? 'text-brand' : 'text-muted'}`}>
-            <Icon className="size-5" /> {short}
+            `flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium ${isActive ? 'text-brand' : 'text-muted'}`}>
+            <Icon className="size-[18px]" /> {label}
           </NavLink>
         ))}
       </nav>
